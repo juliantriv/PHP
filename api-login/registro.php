@@ -1,51 +1,66 @@
 <?php
 
-//este trae el archivo de conexion para poder hacer la conexion a la base de datos
 include "conexion.php";
 
-// Configurar la respuesta como JSON
 header("Content-Type: application/json");
 
+// Mostrar errores de PHP
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-// Recibir los datos enviados desde el cliente en formato JSON
 $datos = json_decode(file_get_contents("php://input"), true);
 
-// Verificar si los datos recibidos son válidos
-if (!isset($datos['usuario']) || !isset($datos['contrasena'])) {
+// Verificar datos
+if (!$datos) {
     echo json_encode([
-        "error" => "Datos incompletos"
+        "error" => "No se recibieron datos"
     ]);
     exit;
 }
 
+$usuario = trim($datos['usuario']);
+$contrasena = trim($datos['contrasena']);
 
-$usuario = $datos['usuario'];
-$contrasena = $datos['contrasena'];
+if ($usuario == "" || $contrasena == "") {
+    echo json_encode([
+        "error" => "Campos vacíos"
+    ]);
+    exit;
+}
 
-// Validar que los campos no estén vacíos
+// Encriptar contraseña
 $contrasenaSegura = password_hash($contrasena, PASSWORD_DEFAULT);
 
-// Preparar la consulta SQL para insertar el nuevo usuario en la base de datos
-$sql = "INSERT INTO usuarios (usuario, contrasena) VALUES (? , ?)";
+// Consulta SQL
+$sql = "INSERT INTO usuarios (usuario, contrasena) VALUES (?, ?)";
 
-// Preparar la declaración SQL para evitar inyecciones SQL
+// Preparar consulta
 $stmt = $conexion->prepare($sql);
 
-// Vincular los parámetros a la declaración preparada
+if (!$stmt) {
+    echo json_encode([
+        "error" => "Error en prepare: " . $conexion->error
+    ]);
+    exit;
+}
+
 $stmt->bind_param("ss", $usuario, $contrasenaSegura);
 
-// Ejecutar la declaración preparada y verificar si se ejecutó correctamente
+// Ejecutar
 if ($stmt->execute()) {
+
     echo json_encode([
-        "mensaje" => "Usuario registrado exitosamente"
+        "mensaje" => "Usuario registrado correctamente"
     ]);
-}   else {
+
+} else {
+
     echo json_encode([
-        "error" => "Error al registrar el usuario",
+        "error" => "Error SQL: " . $stmt->error
     ]);
 }
 
-// Cerrar la declaración y la conexión
 $stmt->close();
 $conexion->close();
+
 ?>
