@@ -1,0 +1,114 @@
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+
+/* ---------- HEADER ---------- */
+
+header{
+    background:#003366;
+    color:white;
+    padding:15px;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    font-weight:bold;
+}
+
+/* ---------- PÁGINA PRINCIPAL ---------- */
+
+.contenido{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.contenido h1{
+    color:#003366;
+}
+
+/* ---------- FORMULARIOS ---------- */
+
+.contenedor-formulario{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.formulario{
+    width:350px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.formulario h2{
+    margin-bottom:20px;
+    color:#003366;
+}
+
+.formulario input{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+    font-size:15px;
+}
+
+.formulario button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#003366;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.formulario button:hover{
+    background:#0055aa;
+}
+
+/* ---------- MENSAJES ---------- */
+
+#mensaje{
+    margin-top:15px;
+    font-weight:bold;
+    color:#003366;
+}
+
+/* ---------- ENLACES ---------- */
+
+.enlaces{
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.enlaces a{
+    color:#003366;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.enlaces a:hover{
+    text-decoration:underline;
+}

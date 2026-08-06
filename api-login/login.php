@@ -9,6 +9,8 @@ header("Content-Type: application/json");
 // Recibir los datos enviados desde el cliente en formato JSON
 $datos = json_decode(file_get_contents("php://input"), true);
 
+
+
 // Verificar si los datos recibidos son válidos
 if (!isset($datos['usuario']) || !isset($datos['contrasena'])) {
     echo json_encode([
